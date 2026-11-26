@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV Maker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<style>
+:root{--bg:#eef0f3;--panel:#fff;--ink:#1c2230;--mut:#5f6878;--line:#d9dde4;--acc:#2f5d8a;--field:#f7f8fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--panel:#1c2029;--ink:#e8eaee;--mut:#9aa3b2;--line:#303644;--field:#12151b}}
+:root[data-theme="dark"]{--bg:#14171d;--panel:#1c2029;--ink:#e8eaee;--mut:#9aa3b2;--line:#303644;--field:#12151b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:30}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header.bar h1{font:700 17px "Source Serif 4",Georgia,serif;margin:0 auto 0 0}
+.ctl{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input[type=text],input[type=email],textarea{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+select{width:auto}
+input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+textarea{resize:vertical;min-height:70px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 12px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.lnk{border:0;background:none;color:var(--acc);padding:4px 0;font-weight:600}
+button.del{border:0;background:none;color:var(--mut);padding:2px 6px}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;padding:16px;align-items:start}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+#form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px 16px}
+#form details{border-bottom:1px solid var(--line);padding:10px 0}
+#form details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600;padding:2px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid .full{grid-column:1/-1}
+label.f{display:block;font-size:12px;color:var(--mut)}
+label.f>*{margin-top:3px;color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;background:var(--field)}
+.card .grid{margin-top:0}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:var(--mut)}
+#stage{min-width:0;overflow:hidden}
+#wrap{position:relative}
+.page{width:210mm;min-height:297mm;background:#fff;color:#1d2230;padding:15mm 16mm;box-shadow:0 2px 14px rgba(0,0,0,.18);transform-origin:top left;font:9.6pt/1.45 "Libre Franklin",Arial,sans-serif}
+.page h1{font:700 25pt/1.1 "Source Serif 4",Georgia,serif;margin:0;color:var(--a)}
+.page .ttl{font-size:12pt;color:#4a5262;margin-top:3px}
+.page h2{font:700 10.5pt "Libre Franklin",Arial,sans-serif;color:var(--a);margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid var(--a);letter-spacing:.01em}
+.page p{margin:0}
+.page ul{margin:3px 0 0;padding-left:16px}
+.page li{margin:1px 0}
+.it{margin-bottom:8px;break-inside:avoid}
+.it .r{display:flex;justify-content:space-between;gap:10px}
+.it .r span{color:#5b6475;white-space:nowrap;font-size:9pt}
+.it .o{color:#4a5262;font-style:italic}
+.ct{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:9pt;color:#3a4252}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips i{font-style:normal;border:1px solid color-mix(in srgb,var(--a) 45%,#fff);background:color-mix(in srgb,var(--a) 8%,#fff);padding:1px 8px;border-radius:99px;font-size:9pt}
+.hd{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.ph{width:26mm;height:26mm;border-radius:50%;object-fit:cover;flex:none}
+.ph.sq{border-radius:3px}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.refs .it{margin:0}
+.t-sidebar .cols{display:grid;grid-template-columns:56mm 1fr;gap:9mm}
+.t-sidebar aside{background:color-mix(in srgb,var(--a) 9%,#fff);padding:6mm 5mm;border-radius:6px;align-self:start}
+.t-sidebar aside h2{margin-top:12px;font-size:10pt}
+.t-sidebar aside h2:first-child{margin-top:0}
+.t-sidebar aside .ph{display:block;margin:0 auto 10px;width:32mm;height:32mm}
+.t-sidebar aside div.l{margin:2px 0;font-size:9pt;overflow-wrap:anywhere}
+.t-sidebar .chips{flex-direction:column;align-items:flex-start}
+.t-compact.page{font-size:9pt;line-height:1.35;padding:12mm 14mm}
+.t-compact h1{font-size:21pt}
+.t-compact h2{margin:10px 0 4px}
+.t-compact .it{margin-bottom:5px}
+.empty{color:#8a92a1;text-align:center;padding:40mm 0}
+@media print{
+@page{size:A4;margin:12mm}
+body{background:#fff}
+header.bar,#form,body::before{display:none!important}
+main{display:block;padding:0}
+#stage{overflow:visible}
+#wrap{height:auto!important}
+.page{transform:none!important;box-shadow:none;padding:0;width:auto;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>CV maker</h1>
+  <label class="ctl">Layout
+    <select id="tpl" aria-label="Layout">
+      <option value="classic">Classic</option>
+      <option value="sidebar">Sidebar</option>
+      <option value="compact">Compact</option>
+    </select>
+  </label>
+  <label class="ctl">Accent <input type="color" id="acc" value="#2f5d8a"></label>
+  <button id="clear">Start blank</button>
+  <button id="sample">Load example</button>
+  <button class="pri" id="print">Save as PDF</button>
+</header>
+<main>
+  <form id="form" onsubmit="return false" autocomplete="off">
+    <details open>
+      <summary>Personal details</summary>
+      <div class="grid">
+        <label class="f full">Full name<input type="text" data-k="name"></label>
+        <label class="f full">Job title<input type="text" data-k="title"></label>
+        <label class="f">Email<input type="email" data-k="email"></label>
+        <label class="f">Phone<input type="text" data-k="phone"></label>
+        <label class="f">Address<input type="text" data-k="location"></label>
+        <label class="f">LinkedIn<input type="text" data-k="link"></label>
+        <label class="f">GitHub<input type="text" data-k="github"></label>
+        <label class="f full">Photo (optional)<input type="file" id="photo" accept="image/*"></label>
+        <label class="f">Photo shape<select data-k="shape"><option value="round">Round</option><option value="square">Square</option></select></label>
+        <div style="align-self:end"><button type="button" class="lnk" id="rmphoto">Remove photo</button></div>
+      </div>
+    </details>
+    <details open>
+      <summary>Profile summary</summary>
+      <div class="grid"><label class="f full">Two to four sentences<textarea data-k="summary" rows="4"></textarea></label></div>
+    </details>
+    <details open><summary>Work experience</summary><div id="L-exp"></div><button type="button" class="lnk" data-add="exp">Add job</button></details>
+    <details><summary>Education</summary><div id="L-edu"></div><button type="button" class="lnk" data-add="edu">Add education</button></details>
+    <details><summary>Projects</summary><div id="L-proj"></div><button type="button" class="lnk" data-add="proj">Add project</button></details>
+    <details>
+      <summary>Skills and languages</summary>
+      <div class="grid">
+        <label class="f full">Skills (separate with commas)<textarea data-k="skills" rows="3"></textarea></label>
+        <label class="f full">Languages (separate with commas)<input type="text" data-k="langs"></label>
+      </div>
+    </details>
+    <details><summary>References</summary><div id="L-refs"></div><button type="button" class="lnk" data-add="refs">Add reference</button></details>
+  </form>
+  <section id="stage" aria-label="CV preview"><div id="wrap"><div class="page" id="cv"></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LISTS={
+  exp:{one:'Job',f:[['role','Job title'],['org','Company'],['dates','Dates (e.g. Jan 2022 – Present)'],['desc','Achievements (one per line)','area']]},
+  edu:{one:'Education',f:[['role','Degree or course'],['org','School'],['dates','Dates'],['desc','Notes (one per line)','area']]},
+  proj:{one:'Project',f:[['role','Project name'],['org','Link or context'],['dates','Year'],['desc','What you did (one per line)','area']]},
+  refs:{one:'Reference',f:[['role','Name'],['org','Position and company'],['dates','Email'],['addr','Address']]}
+};
+const SAMPLE={shape:'round',github:'github.com/nadiakarim',refs:[{role:'Rafiq Ahmed',org:'Head of Marketing, Brightline Retail',dates:'rafiq.ahmed@example.com',addr:'House 12, Gulshan, Dhaka',desc:''},{role:'Sabrina Islam',org:'Director, Nuvo Agency',dates:'sabrina.islam@example.com',addr:'Road 5, Dhanmondi, Dhaka',desc:''}],name:'Nadia Karim',title:'Digital Marketing Manager',email:'nadia.karim@example.com',phone:'+880 1700 000000',location:'Dhaka, Bangladesh',link:'linkedin.com/in/nadiakarim',photo:'',
+summary:'Marketing manager with seven years of experience growing online brands. I plan campaigns from strategy to reporting, and I work closely with design and sales teams to turn attention into customers.',
+exp:[{role:'Digital Marketing Manager',org:'Brightline Retail',dates:'2022 – Present',desc:'Grew organic traffic by 85% in 18 months through a content and SEO overhaul\nManaged a monthly ad budget of $12,000 and cut cost per lead by 31%\nLed a team of four and introduced weekly performance reviews'},
+{role:'Marketing Executive',org:'Nuvo Agency',dates:'2019 – 2022',desc:'Ran social campaigns for 12 clients across retail and education\nBuilt the agency’s reporting dashboard used by all account managers'}],
+edu:[{role:'BBA in Marketing',org:'University of Dhaka',dates:'2015 – 2019',desc:''}],
+proj:[{role:'Local seller training series',org:'Community project',dates:'2023',desc:'Taught 300+ small sellers how to run their first online shop'}],
+skills:'SEO, Google Ads, Meta Ads, Content strategy, Analytics, Email marketing, Team leadership',langs:'Bangla (native), English (fluent)'};
+const BLANK={shape:'round',github:'',refs:[],name:'',title:'',email:'',phone:'',location:'',link:'',photo:'',summary:'',exp:[],edu:[],proj:[],skills:'',langs:''};
+let S,T='classic',A='#2f5d8a';
+try{const d=JSON.parse(localStorage.getItem('cvmaker')||'null');if(d&&d.S){S=d.S;T=d.T||T;A=d.A||A}}catch(e){}
+if(!S)S=JSON.parse(JSON.stringify(SAMPLE));
+S.shape=S.shape||'round';S.refs=S.refs||[];S.github=S.github||'';
+function save(){try{localStorage.setItem('cvmaker',JSON.stringify({S,T,A}))}catch(e){}}
+
+function fillStatic(){document.querySelectorAll('[data-k]').forEach(el=>el.value=S[el.dataset.k]||'')}
+function buildLists(){
+  for(const k in LISTS){
+    const L=LISTS[k];
+    $('#L-'+k).innerHTML=S[k].map((it,i)=>`<div class="card"><div class="top"><span>${L.one} ${i+1}</span><span><button type="button" class="del" data-mv="${k}:${i}:-1" aria-label="Move up">↑</button><button type="button" class="del" data-mv="${k}:${i}:1" aria-label="Move down">↓</button><button type="button" class="del" data-rm="${k}:${i}">Remove</button></span></div><div class="grid">${L.f.map(([f,lab,t])=>`<label class="f ${t||f==='role'||f==='desc'?'full':''}">${lab}${t?`<textarea rows="3" data-l="${k}:${i}:${f}">${esc(it[f])}</textarea>`:`<input type="text" data-l="${k}:${i}:${f}" value="${esc(it[f])}">`}</label>`).join('')}</div></div>`).join('');
+  }
+}
+const bl=t=>{const l=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);return l.length?'<ul>'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''};
+const items=a=>a.filter(x=>x.role||x.org).map(x=>`<div class="it"><div class="r"><b>${esc(x.role)}</b><span>${esc(x.dates)}</span></div>${x.org?`<div class="o">${esc(x.org)}</div>`:''}${bl(x.desc)}</div>`).join('');
+const sec=(t,h)=>h?`<h2>${t}</h2>${h}`:'';
+const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const chips=s=>list(s).length?`<div class="chips">${list(s).map(x=>'<i>'+esc(x)+'</i>').join('')}</div>`:'';
+function render(){
+  const cv=$('#cv');cv.style.setProperty('--a',A);cv.className='page t-'+T;
+  const contact=[S.email,S.phone,S.location,S.link&&'LinkedIn: '+S.link,S.github&&'GitHub: '+S.github].filter(Boolean);
+  const photo=S.photo?`<img class="ph${S.shape==='square'?' sq':''}" src="${S.photo}" alt="">`:'';
+  const rl=S.refs.filter(x=>x.role||x.org||x.dates||x.addr);
+  const refs=rl.length?'<div class="refs">'+rl.map(x=>`<div class="it"><b>${esc(x.role)}</b>${x.org?`<div class="o">${esc(x.org)}</div>`:''}${x.dates?`<div>${esc(x.dates)}</div>`:''}${x.addr?`<div>${esc(x.addr)}</div>`:''}</div>`).join('')+'</div>':'';
+  const main=sec('Profile',S.summary?`<p>${esc(S.summary)}</p>`:'')+sec('Experience',items(S.exp))+sec('Education',items(S.edu))+sec('Projects',items(S.proj));
+  if(!S.name&&!S.title&&!S.summary&&!S.exp.length&&!S.edu.length&&!S.skills){cv.innerHTML='<div class="empty">Your CV appears here as you type.</div>';fit();return}
+  if(T==='sidebar'){
+    cv.innerHTML=`<div class="cols"><aside>${photo}${contact.length?'<h2>Contact</h2>'+contact.map(c=>'<div class="l">'+esc(c)+'</div>').join(''):''}${sec('Skills',chips(S.skills))}${sec('Languages',chips(S.langs))}</aside><div><h1>${esc(S.name)}</h1><div class="ttl">${esc(S.title)}</div>${main}</div></div>${sec('References',refs)}`;
+  }else{
+    cv.innerHTML=`<div class="hd"><div><h1>${esc(S.name)}</h1><div class="ttl">${esc(S.title)}</div><div class="ct">${contact.map(c=>'<span>'+esc(c)+'</span>').join('')}</div></div>${photo}</div>${main}${sec('Skills',chips(S.skills))}${sec('Languages',chips(S.langs))}${sec('References',refs)}`;
+  }
+  fit();
+}
+function fit(){
+  const cv=$('#cv'),w=$('#wrap'),avail=$('#stage').clientWidth,pw=cv.offsetWidth;
+  const sc=Math.min(1,avail/pw);
+  cv.style.transform=sc<1?`scale(${sc})`:'none';
+  w.style.height=(cv.offsetHeight*sc)+'px';
+}
+function refresh(){save();render()}
+
+$('#form').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k){S[t.dataset.k]=t.value}
+  else if(t.dataset.l){const[k,i,f]=t.dataset.l.split(':');S[k][+i][f]=t.value}
+  else return;
+  refresh();
+});
+$('#form').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.add){S[b.dataset.add].push({role:'',org:'',dates:'',desc:''});buildLists();refresh()}
+  else if(b.dataset.rm){const[k,i]=b.dataset.rm.split(':');S[k].splice(+i,1);buildLists();refresh()}
+  else if(b.dataset.mv){const[k,i,d]=b.dataset.mv.split(':').map((v,n)=>n?+v:v);const j=i+d;if(j>=0&&j<S[k].length){[S[k][i],S[k][j]]=[S[k][j],S[k][i]];buildLists();refresh()}}
+});
+$('#photo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{
+    const s=400,c=document.createElement('canvas');c.width=c.height=s;
+    const m=Math.min(img.width,img.height);
+    c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);
+    S.photo=c.toDataURL('image/jpeg',.85);refresh()};img.src=r.result};
+  r.readAsDataURL(f);
+});
+$('#rmphoto').onclick=()=>{S.photo='';$('#photo').value='';refresh()};
+$('#tpl').onchange=e=>{T=e.target.value;refresh()};
+$('#acc').oninput=e=>{A=e.target.value;refresh()};
+$('#sample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));fillStatic();buildLists();refresh()};
+$('#clear').onclick=()=>{if(confirm('Clear everything and start with a blank CV?')){S=JSON.parse(JSON.stringify(BLANK));fillStatic();buildLists();refresh()}};
+$('#print').onclick=()=>window.print();
+addEventListener('resize',fit);
+addEventListener('beforeprint',()=>{$('#cv').style.transform='none'});
+addEventListener('afterprint',fit);
+$('#tpl').value=T;$('#acc').value=A;
+fillStatic();buildLists();render();
+</script>
+</body>
+</html>
